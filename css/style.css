@@ -1,0 +1,3298 @@
+/* ==========================================================================
+   Playful Ground x Kim Hyunji Webtoon Portfolio
+   Theme: Dreamy Pastel Sky Bubble — 레퍼런스 사진 색감 전체 1:1 반영
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@700&family=Gowun+Dodum&family=Jua&family=Nunito:wght@500;600;700;800;900&family=Pacifico&display=swap');
+@import url('https://hangeul.pstatic.net/hangeul_static/css/nanum-square-round.css');
+
+:root {
+  /* ───── 레퍼런스 파스텔 스카이 버블 팔레트 ───── */
+  --sky-vivid:      #62c0fc;   /* 레퍼런스 상단 맑은 하늘색 */
+  --sky:            #78cdff;   /* 레퍼런스 메인 파스텔 스카이 */
+  --sky-mid:        #96dbff;   /* 중앙 발광 스카이 블루 */
+  --sky-light:      #c2ebff;   /* 은은한 구름빛 스카이 */
+  --sky-pale:       #e8f7ff;   /* 뽀얀 하늘 화이트 */
+  --sky-deep:       #0284c7;   /* 가독성 딥 스카이 */
+
+  /* 배경 & 비눗방울 글래스 서페이스 */
+  --bg-primary:     #88d3ff;
+  --bg-secondary:   #bce7ff;
+  --bg-card:        rgba(255, 255, 255, 0.74);
+  --bg-card-hover:  rgba(255, 255, 255, 0.90);
+  --bg-glass:       rgba(255, 255, 255, 0.52);
+  --bg-glass-strong:rgba(255, 255, 255, 0.88);
+
+  /* 레퍼런스 풍선 & 프리즘 파스텔 액센트 */
+  --cyan:           #0ea5e9;            /* 선명한 스카이 블루 */
+  --cyan-soft:      #7dd3fc;            /* 파스텔 스카이 */
+  --cyan-glow:      rgba(116, 203, 255, 0.55);
+  --coral:          #e865a0;            /* 레퍼런스 파스텔 핑크 풍선 */
+  --coral-soft:     #fbcfe8;            /* 뽀얀 베이비 핑크 */
+  --coral-glow:     rgba(244, 152, 200, 0.48);
+  --lemon:          #d69414;            /* 별빛 옐로우 (텍스트용 웜 골드) */
+  --lemon-soft:     #fef08a;            /* 레퍼런스 반짝이 별빛 노랑 */
+  --lemon-glow:     rgba(254, 240, 138, 0.65);
+  --mint:           #1fb89a;            /* 파스텔 민트 풍선 */
+  --mint-soft:      #b5f5e5;
+  --lavender:       #8f7df2;            /* 비눗방울 프리즘 라벤더 */
+  --lavender-soft:  #ddd6fe;
+  --accent:         var(--cyan);
+  --accent-glow:    var(--cyan-glow);
+
+  /* 무지개 비눗방울 파스텔 그라디언트 */
+  --grad-sky:        linear-gradient(135deg, #38bdf8 0%, #818cf8 52%, #f472b6 100%);
+  --grad-soda:       linear-gradient(135deg, #29b6f6 0%, #7d9cf8 54%, #f48fb1 100%);
+  --grad-sunset:     linear-gradient(135deg, #f472b6 0%, #b794f4 54%, #60b8ff 100%);
+  --grad-cyan-lemon: linear-gradient(135deg, #2cb9f5 0%, #34d3b3 52%, #f5b935 100%);
+  --grad-pastel:     linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+  --grad-bubble:     linear-gradient(135deg, #7dd3fc 0%, #c4b5fd 50%, #fbcfe8 100%);
+  --grad-prism-card: radial-gradient(circle at 25% 18%, rgba(255, 255, 255, 0.96) 0%, rgba(232, 247, 255, 0.88) 56%, rgba(246, 236, 255, 0.86) 100%);
+
+  /* 텍스트 — 밝은 파스텔 하늘 & 글래스 위 선명한 딥 스카이 네이비 */
+  --text-main:       #0c3b5e;
+  --text-body:       #1d5075;
+  --text-muted:      #336b92;
+  --text-dim:        #568cb2;
+  --border-subtle:   rgba(255, 255, 255, 0.78);
+  --border-sky:      rgba(56, 189, 248, 0.34);
+  --border-accent:   rgba(56, 189, 248, 0.58);
+
+  /* 부드러운 하늘빛 그림자 */
+  --shadow-soft:     0 14px 36px rgba(24, 122, 196, 0.14), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+  --shadow-card:     0 18px 44px rgba(18, 114, 188, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.78) inset;
+  --shadow-glow:     0 12px 32px rgba(56, 189, 248, 0.34);
+
+  /* Fonts — 동글동글 귀엽고 가독성 높은 파스텔 스카이 타이포그래피 */
+  --font-sans: 'Nunito', 'NanumSquareRound', 'Gowun Dodum', -apple-system, sans-serif;
+  --font-mono: 'Fredoka', 'NanumSquareRound', 'Gowun Dodum', sans-serif;
+  --font-display: 'Fredoka', 'Jua', 'NanumSquareRound', sans-serif;
+  --font-korean-bold: 'Bagel Fat One', 'Jua', 'NanumSquareRound', sans-serif;
+  --cursor-size: 22px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  background-color: var(--sky);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  /* 레퍼런스: 맑고 몽환적인 파스텔 하늘빛 그라디언트 전체 배경 */
+  background: linear-gradient(180deg,
+    #66c2fd 0%,
+    #7ccdff 18%,
+    #95daff 38%,
+    #b2e5ff 58%,
+    #c9efff 76%,
+    #a8e1ff 92%,
+    #88d3ff 100%);
+  background-attachment: fixed;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.br-desktop {
+  display: inline;
+}
+
+/* Custom Pastel Sky Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #dff3ff;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6cc6ff 0%, #b79df8 55%, #f59ec7 100%);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #38bdf8 0%, #a78bfa 55%, #f472b6 100%);
+  box-shadow: 0 0 10px var(--cyan-glow);
+}
+
+/* -------------------------------------------------------------
+   Background & Canvas Overlay
+------------------------------------------------------------- */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.45;
+}
+
+/* -------------------------------------------------------------
+   Custom Iridescent 3D Soap-Bubble Cursor (OS 기본 마우스 대체)
+------------------------------------------------------------- */
+@media (pointer: fine) {
+  html,
+  body,
+  body *,
+  .bubble-letter,
+  #cover-bubble-canvas {
+    cursor: none !important;
+  }
+}
+
+/* 뒤따르던 외곽 오라 링 제거 (단일 깔끔한 비눗방울 커서만 유지) */
+#custom-cursor {
+  display: none !important;
+}
+
+/* 메인 3D 광택 무지개 비눗방울 포인터 (0ms 즉각 추적) */
+#custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1);
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(232, 248, 255, 0.32) 28%,
+    rgba(165, 224, 255, 0.22) 56%,
+    rgba(248, 178, 222, 0.36) 82%,
+    rgba(205, 188, 255, 0.52) 100%
+  );
+  border: 1.6px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 3px 3px 6px rgba(255, 255, 255, 0.95),
+    inset -4px -3px 8px rgba(244, 114, 182, 0.52),
+    inset 3px -4px 7px rgba(56, 189, 248, 0.52),
+    0 4px 14px rgba(14, 116, 180, 0.28),
+    0 0 12px rgba(255, 255, 255, 0.72);
+  transition: width 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+              height 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.2s ease,
+              box-shadow 0.22s ease;
+}
+
+#custom-cursor-dot.visible {
+  opacity: 1;
+}
+
+/* 비눗방울 좌상단 유리 광택 하이라이트 */
+#custom-cursor-dot::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  width: 9px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  transform: rotate(-32deg);
+  filter: blur(0.3px);
+}
+
+/* 비눗방울 우하단 작은 반짝이 점 */
+#custom-cursor-dot::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  right: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 248, 178, 0.95);
+  box-shadow: 0 0 6px rgba(255, 244, 140, 0.9);
+}
+
+#custom-cursor-dot.active {
+  width: 38px;
+  height: 38px;
+  box-shadow:
+    inset 4px 4px 8px rgba(255, 255, 255, 0.98),
+    inset -5px -4px 10px rgba(244, 114, 182, 0.68),
+    inset 4px -5px 9px rgba(56, 189, 248, 0.65),
+    0 6px 20px rgba(244, 114, 182, 0.36),
+    0 0 16px rgba(255, 255, 255, 0.85);
+}
+
+#custom-cursor-dot.active::before {
+  top: 6px;
+  left: 7px;
+  width: 12px;
+  height: 6.5px;
+}
+
+#custom-cursor-dot.popping {
+  animation: cursorBubblePop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cursorBubblePop {
+  0%   { transform: translate(-50%, -50%) scale(1); }
+  35%  { transform: translate(-50%, -50%) scale(1.42, 0.78); }
+  70%  { transform: translate(-50%, -50%) scale(0.86, 1.18); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* 움직일 때 몽글몽글 피어오르는 미니 비눗방울 트레일 */
+.cursor-trail-bubble {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99997;
+  transform: translate(-50%, -50%);
+  border: 1.2px solid rgba(255, 255, 255, 0.92);
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(186, 234, 255, 0.28) 55%,
+    rgba(251, 200, 232, 0.42) 100%
+  );
+  box-shadow:
+    inset 1px 1px 3px rgba(255, 255, 255, 0.95),
+    0 0 8px rgba(125, 211, 252, 0.45);
+  animation: trailBubbleFloat var(--dur, 0.85s) ease-out forwards;
+}
+
+@keyframes trailBubbleFloat {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+  45% {
+    opacity: 0.85;
+    transform: translate(calc(-50% + var(--dx, 0px) * 0.5), calc(-50% + var(--dy, -24px) * 0.5)) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -32px))) scale(0.25);
+  }
+}
+
+/* 클릭 시 톡 터지는 별빛 스파클 */
+.cursor-pop-sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99997;
+  font-size: 13px;
+  line-height: 1;
+  color: #fff8a6;
+  text-shadow: 0 0 8px rgba(255, 240, 130, 0.95), 0 0 4px rgba(56, 189, 248, 0.7);
+  animation: popSparkleBurst 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes popSparkleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(1.25) rotate(90deg);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  #custom-cursor,
+  #custom-cursor-dot,
+  .cursor-trail-bubble,
+  .cursor-pop-sparkle {
+    display: none !important;
+  }
+}
+
+/* -------------------------------------------------------------
+   Sound Consent Modal (Dreamy Frosted Sky Bubble)
+------------------------------------------------------------- */
+#sound-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(114, 200, 253, 0.56);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#sound-modal.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.modal-content {
+  background: var(--grad-prism-card);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 26px;
+  padding: 2.75rem 3rem;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 28px 65px rgba(14, 116, 180, 0.25), 0 0 40px rgba(255, 255, 255, 0.65);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+}
+
+.modal-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--grad-soda);
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  background: var(--grad-soda);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.85rem;
+}
+
+.modal-desc {
+  font-size: 0.95rem;
+  color: var(--text-body);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 1.1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-choice {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.85rem 2rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.btn-yes {
+  background: var(--grad-soda);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(56, 189, 248, 0.42);
+  border: none;
+}
+
+.btn-yes:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(244, 114, 182, 0.45);
+}
+
+.btn-no {
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--text-main);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.btn-no:hover {
+  background: #ffffff;
+  color: var(--coral);
+  border-color: var(--coral);
+  box-shadow: 0 6px 18px var(--coral-glow);
+}
+
+/* -------------------------------------------------------------
+   Navigation Header (Luminous Sky Frosted Glass)
+------------------------------------------------------------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 74px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4vw;
+  background: rgba(235, 248, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 26px rgba(24, 122, 196, 0.12);
+  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.header.header-cover {
+  background: rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 4px 20px rgba(56, 189, 248, 0.14);
+}
+
+.header.header-cover .brand-text {
+  color: #074b76;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+}
+
+.header.header-cover .brand-text span {
+  color: #0284c7;
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.header.header-cover .nav-item {
+  color: #074b76;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.85);
+}
+
+.header.header-cover .nav-item:hover {
+  color: #0284c7;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 9999px;
+}
+
+.header.header-cover .sound-toggle-btn {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(255, 255, 255, 0.9);
+  color: #074b76;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text-main);
+}
+
+.brand-symbol {
+  width: 14px;
+  height: 14px;
+  background: var(--grad-soda);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75), inset 0 0 4px #ffffff;
+  animation: pulseCyan 2.4s infinite ease-in-out;
+}
+
+@keyframes pulseCyan {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.28); opacity: 1; filter: drop-shadow(0 0 10px rgba(244, 114, 182, 0.65)); }
+}
+
+.brand-text {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+}
+
+.brand-text span {
+  color: var(--sky-deep);
+  font-size: 0.75rem;
+  padding: 0.16rem 0.58rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 9999px;
+  margin-left: 0.4rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.nav-item {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-body);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.55rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  transition: all 0.22s ease;
+}
+
+.nav-item:hover, .nav-item.active {
+  color: var(--sky-deep);
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.18);
+}
+
+.nav-item.nav-cover-pill {
+  color: var(--sky-deep);
+  font-weight: 800;
+}
+
+.nav-item.nav-contact-pill {
+  color: var(--sky-deep);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.2);
+}
+
+.nav-item.nav-contact-pill:hover {
+  background: var(--grad-soda);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.sound-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  box-shadow: 0 4px 12px rgba(24, 122, 196, 0.12);
+}
+
+.sound-toggle-btn:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+  background: #ffffff;
+  box-shadow: 0 6px 18px var(--coral-glow);
+}
+
+.sound-icon-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+}
+
+.sound-icon-bar span {
+  width: 2.5px;
+  height: 100%;
+  background: var(--cyan);
+  border-radius: 2px;
+  animation: soundBar 1.2s infinite ease-in-out;
+}
+
+.sound-icon-bar span:nth-child(2) { animation-delay: 0.2s; background: var(--coral); }
+.sound-icon-bar span:nth-child(3) { animation-delay: 0.4s; background: var(--lavender); }
+
+@keyframes soundBar {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+.sound-toggle-btn.muted .sound-icon-bar span {
+  animation: none;
+  height: 2px;
+  background: var(--text-dim);
+}
+
+/* -------------------------------------------------------------
+   Right Fixed Scroll Gauge (Pastel Sky Prism Tube)
+------------------------------------------------------------- */
+.scroll-gauge {
+  position: fixed;
+  right: 1.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 100;
+}
+
+.gauge-track {
+  width: 6px;
+  height: 180px;
+  background: rgba(255, 255, 255, 0.48);
+  border-radius: 9999px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 16px rgba(24, 122, 196, 0.14);
+}
+
+.gauge-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: var(--grad-soda);
+  border-radius: 9999px;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+  transition: height 0.1s linear;
+}
+
+.gauge-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--sky-deep);
+  background: rgba(255, 255, 255, 0.88);
+  padding: 0.28rem 0.6rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 9999px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(24, 122, 196, 0.18);
+}
+
+/* -------------------------------------------------------------
+   Main Content Container
+------------------------------------------------------------- */
+main {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 4vw;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* Full-bleed cover inside main */
+#cover.cover-stage {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+/* -------------------------------------------------------------
+   Hero Section
+------------------------------------------------------------- */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 95px;
+  padding-bottom: 60px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1.1rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 9999px;
+  color: var(--sky-deep);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+  width: fit-content;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 22px rgba(24, 122, 196, 0.14);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.3rem, 7.6vw, 6.8rem);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow:
+    0 0 22px rgba(255, 255, 255, 0.75),
+    0 6px 26px rgba(14, 116, 180, 0.28);
+  margin-bottom: 1.75rem;
+}
+
+.hero-title .highlight {
+  background: linear-gradient(135deg, #0284c7 0%, #7c83f8 50%, #ec6ca8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  filter: drop-shadow(0 4px 18px rgba(255, 255, 255, 0.85));
+}
+
+.hero-desc {
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  color: var(--text-main);
+  line-height: 1.85;
+  font-weight: 600;
+  max-width: 580px;
+  margin-bottom: 2.25rem;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.65);
+}
+
+.hero-desc strong {
+  color: #0369a1;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 0.08rem 0.45rem;
+  border-radius: 6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.btn-primary-neon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--grad-soda);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 0.92rem 2.1rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(41, 182, 246, 0.38), 0 0 0 1.5px rgba(255, 255, 255, 0.55) inset;
+  transition: all 0.25s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary-neon:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(244, 114, 182, 0.44), 0 0 0 2px rgba(255, 255, 255, 0.75) inset;
+}
+
+.btn-secondary-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.80);
+  color: var(--text-main);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.9rem 2rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 22px rgba(24, 122, 196, 0.14);
+  cursor: pointer;
+}
+
+.btn-secondary-dark:hover {
+  background: #ffffff;
+  border-color: var(--coral);
+  color: var(--coral);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px var(--coral-glow);
+}
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-soft);
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--sky-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.meta-val {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Hero Character Card */
+.hero-visual-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.hero-character-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 25px 60px rgba(14, 116, 180, 0.25),
+    0 0 38px rgba(255, 255, 255, 0.65);
+  position: relative;
+  background: #e6f6ff;
+}
+
+.hero-character-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hero-character-frame:hover .hero-character-img {
+  transform: scale(1.05);
+}
+
+.floating-badge {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  padding: 0.52rem 1.2rem;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--sky-deep);
+  box-shadow: 0 12px 28px rgba(24, 122, 196, 0.2);
+}
+
+.floating-top-right {
+  top: -1rem;
+  right: -1rem;
+  color: var(--coral);
+  border-color: rgba(251, 207, 232, 0.95);
+  box-shadow: 0 12px 28px rgba(232, 101, 160, 0.25);
+}
+
+.floating-bottom-left {
+  bottom: -1rem;
+  left: -1rem;
+}
+
+/* -------------------------------------------------------------
+   Section Common Headers
+------------------------------------------------------------- */
+.section-header {
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.section-pretitle {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--sky-deep);
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  padding: 0.28rem 0.9rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  box-shadow: 0 4px 14px rgba(24, 122, 196, 0.12);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.7rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: #ffffff;
+  text-shadow:
+    0 0 20px rgba(255, 255, 255, 0.7),
+    0 5px 22px rgba(14, 116, 180, 0.30);
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--text-main);
+  font-weight: 600;
+  max-width: 720px;
+  line-height: 1.78;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.6);
+}
+
+.section-desc strong {
+  color: #0369a1;
+  font-weight: 800;
+}
+
+/* -------------------------------------------------------------
+   Section 2: ABOUT / PROFILE (Featuring [김] [현] [지] 3D Flip Cards)
+------------------------------------------------------------- */
+.about-section {
+  padding: 100px 0;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.5);
+}
+
+/* 3-Name Interactive Flip Cards Grid */
+.name-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  margin-bottom: 2.5rem;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .name-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.name-flip-card {
+  perspective: 1200px;
+  cursor: pointer;
+  height: 270px;
+  width: 100%;
+}
+
+.name-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-style: preserve-3d;
+  border-radius: 26px;
+}
+
+.name-flip-card:hover .name-card-inner {
+  transform: rotateY(180deg);
+}
+
+.name-card-front,
+.name-card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 26px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+}
+
+/* Card Front: Luminous Iridescent Bubble Glass */
+.name-card-front {
+  background: radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.96) 0%, rgba(226, 245, 255, 0.86) 60%, rgba(242, 232, 255, 0.84) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 18px 42px rgba(24, 122, 196, 0.16),
+    0 0 28px rgba(255, 255, 255, 0.55);
+  align-items: center;
+  position: relative;
+}
+
+.name-card-front::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--grad-soda);
+}
+
+.name-deco-sparkle {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  font-size: 1.25rem;
+  color: var(--cyan);
+  opacity: 0.85;
+}
+
+.name-char {
+  font-family: var(--font-korean-bold);
+  font-size: clamp(4.6rem, 7.2vw, 6.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  background: var(--grad-soda);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 16px rgba(56, 189, 248, 0.28));
+  margin-top: 0.85rem;
+}
+
+.name-card-front-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(56, 189, 248, 0.2);
+  padding-top: 0.75rem;
+}
+
+.name-roman {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+}
+
+.name-flip-hint-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--sky-deep);
+  background: rgba(125, 211, 252, 0.22);
+  padding: 0.22rem 0.62rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+}
+
+/* Card Back: Dreamy Pastel Glass Profile Information */
+.name-card-back {
+  background: radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.97) 0%, rgba(233, 246, 255, 0.92) 55%, rgba(252, 232, 245, 0.90) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 44px rgba(56, 189, 248, 0.22), 0 0 28px rgba(244, 152, 200, 0.22);
+  transform: rotateY(180deg);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.card-back-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--sky-deep);
+  background: rgba(125, 211, 252, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  padding: 0.25rem 0.72rem;
+  border-radius: 9999px;
+  letter-spacing: 0.08em;
+}
+
+.card-back-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: 0em;
+}
+
+.card-back-desc {
+  font-size: 0.95rem;
+  color: var(--text-body);
+  line-height: 1.65;
+  font-weight: 600;
+}
+
+.card-back-desc strong {
+  color: var(--sky-deep);
+}
+
+/* Projects Specification Grid (Under Name Cards) */
+.about-spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .about-spec-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spec-block {
+  background: var(--bg-card);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  border-radius: 22px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-soft);
+}
+
+.spec-block-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--sky-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.project-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .project-stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project-stat-box {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1.5px solid rgba(186, 230, 253, 0.85);
+  border-radius: 16px;
+  padding: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 18px rgba(24, 122, 196, 0.08);
+}
+
+.project-stat-box:hover {
+  border-color: var(--cyan);
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.22);
+}
+
+.project-stat-box > div:first-child {
+  min-width: 0;
+}
+
+.project-stat-box h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--text-main);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.22rem;
+}
+
+.project-stat-box p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  line-height: 1.48;
+}
+
+.cut-badge {
+  background: var(--grad-soda);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 900;
+  padding: 0.34rem 0.78rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(56, 189, 248, 0.35);
+}
+
+/* -------------------------------------------------------------
+   Section 3: Story Section — Youth Scrapbook Spiral Notebook
+   (레퍼런스 "이상청춘기후" 스프링노트 콜라주 스타일 1:1 반영)
+------------------------------------------------------------- */
+.story-section {
+  padding: 110px 0 100px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.5);
+  scroll-margin-top: 96px;
+}
+
+.story-notebook {
+  position: relative;
+  max-width: 1120px;
+  margin: 1.5rem auto 0;
+  padding: 3rem clamp(2.2rem, 5vw, 4rem) 3.2rem clamp(3.6rem, 6.5vw, 5.4rem);
+  /* 맑은 화이트 스프링노트 종이 + 은은한 하늘색 가로 줄노트 */
+  background-color: #f8fbff;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.9), transparent 40%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 35px,
+      rgba(120, 196, 245, 0.24) 35px,
+      rgba(120, 196, 245, 0.24) 36.5px
+    );
+  border-radius: 6px 20px 20px 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    -6px 8px 0 rgba(215, 238, 255, 0.72),
+    0 28px 65px rgba(14, 116, 180, 0.24),
+    0 0 0 1px rgba(148, 210, 248, 0.35);
+  overflow: visible;
+}
+
+/* 왼쪽 메탈 트윈 스프링 바인딩 */
+.notebook-spiral-rings {
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: -18px;
+  width: 52px;
+  pointer-events: none;
+  z-index: 6;
+  background-image:
+    /* 종이 펀치 구멍 */
+    radial-gradient(circle at 38px 18px, #58b4ec 0, #6ec4f7 5.5px, rgba(14, 116, 180, 0.22) 6.5px, transparent 7.5px),
+    radial-gradient(circle at 38px 34px, #58b4ec 0, #6ec4f7 5.5px, rgba(14, 116, 180, 0.22) 6.5px, transparent 7.5px),
+    /* 트윈 실버 와이어 링 1 */
+    linear-gradient(180deg, transparent 14px, #64748b 14.5px, #f8fafc 16.5px, #cbd5e1 18.5px, #475569 20px, transparent 20.5px),
+    /* 트윈 실버 와이어 링 2 */
+    linear-gradient(180deg, transparent 30px, #64748b 30.5px, #f8fafc 32.5px, #cbd5e1 34.5px, #475569 36px, transparent 36.5px);
+  background-size: 52px 58px;
+  background-repeat: repeat-y;
+  filter: drop-shadow(1px 3px 3px rgba(15, 76, 129, 0.25));
+}
+
+/* 좌상단 핫핑크 YOUTH WARNING 책갈피 스티커 */
+.nb-warning-tag {
+  position: absolute;
+  top: -22px;
+  left: clamp(3.4rem, 6vw, 5.2rem);
+  width: 96px;
+  padding: 0.75rem 0.65rem 0.9rem;
+  background: linear-gradient(165deg, #ff7ec2 0%, #ff5da9 100%);
+  color: #ffffff;
+  border-radius: 4px 4px 8px 8px;
+  transform: rotate(-5.5deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 22px rgba(255, 93, 169, 0.34);
+  z-index: 8;
+}
+
+.nb-warning-tri {
+  width: 54px;
+  height: auto;
+}
+
+/* 우상단 메타 & 구슬별 도트 SVG */
+.nb-top-meta {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.nb-top-meta span {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  letter-spacing: 0.08em;
+}
+
+.nb-bead-star {
+  position: absolute;
+  top: 28px;
+  right: -14px;
+  width: 82px;
+  height: 82px;
+  transform: rotate(12deg);
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.88;
+}
+
+/* 노트북 흩뿌려진 스티커 데코 */
+.nb-deco-flower-star {
+  position: absolute;
+  top: 24px;
+  left: 24%;
+  font-size: 2.3rem;
+  color: #fff275;
+  -webkit-text-stroke: 2.5px #53b8f7;
+  transform: rotate(-14deg);
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(244, 114, 182, 0.35));
+}
+
+.nb-deco-mini-star {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.nb-deco-2 {
+  top: 20px;
+  left: 39%;
+  font-size: 1.35rem;
+  color: #6ee7b7;
+  transform: rotate(18deg);
+}
+
+.nb-deco-3 {
+  top: 170px;
+  right: 36px;
+  font-size: 1.5rem;
+  color: #53b8f7;
+}
+
+.nb-deco-burst-stamp {
+  position: absolute;
+  font-size: 2.8rem;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0.32;
+}
+
+.nb-stamp-pink {
+  top: 120px;
+  right: 26px;
+  color: #ff6fb8;
+}
+
+.nb-stamp-blue {
+  bottom: 145px;
+  left: 44%;
+  color: #38bdf8;
+}
+
+/* 콜라주 컷아웃 타이틀 영역 (이상청춘기후 오마주) */
+.nb-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 0.4rem;
+  margin-bottom: 2.4rem;
+  position: relative;
+  z-index: 4;
+}
+
+.nb-collage-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nb-title-line-1 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.nb-cut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-korean-bold);
+  font-size: clamp(2.6rem, 5.2vw, 4.3rem);
+  font-weight: 400;
+  line-height: 1;
+  padding: 0.12em 0.18em;
+  background: #d5f66f;
+  border-radius: 26% 74% 38% 62% / 58% 36% 64% 42%;
+  box-shadow: 0 6px 14px rgba(54, 196, 150, 0.2);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nb-cut:hover {
+  transform: scale(1.12) rotate(0deg) !important;
+}
+
+.nb-cut-pink {
+  color: #ff5ca8;
+  transform: rotate(-7deg);
+}
+
+.nb-cut-cobalt {
+  color: #2563eb;
+  transform: rotate(4deg);
+}
+
+.nb-cut-pink-alt {
+  color: #ec4899;
+  transform: rotate(6deg);
+}
+
+.nb-cut-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1;
+  padding: 0.16em 0.24em;
+  color: #ffffff;
+  border: 5px solid #d5f66f;
+  border-radius: 8px;
+  box-shadow: 0 7px 16px rgba(37, 99, 235, 0.18);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nb-cut-box:hover {
+  transform: scale(1.1) rotate(0deg) !important;
+}
+
+.nb-box-mint {
+  background: #33b890;
+  transform: rotate(-4deg);
+}
+
+.nb-box-sky {
+  background: #4fb3f6;
+  transform: rotate(3.5deg);
+}
+
+.nb-title-line-2 {
+  display: inline-flex;
+  align-items: center;
+  margin-top: -0.15rem;
+}
+
+.nb-sub-sticker {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  font-weight: 600;
+  color: #ff5aa5;
+  background: #dcf875;
+  padding: 0.24rem 1.25rem;
+  border-radius: 9999px;
+  transform: rotate(-2.5deg);
+  box-shadow: 0 6px 14px rgba(132, 204, 22, 0.24);
+  letter-spacing: 0.02em;
+}
+
+.nb-subtitle-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+  max-width: 640px;
+}
+
+.nb-doodle-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: #ffd7ea;
+  border: 2.5px solid #1e3a8a;
+  border-radius: 50% 45% 55% 48%;
+  font-size: 1.25rem;
+  transform: rotate(-8deg);
+  box-shadow: 3px 3px 0 #d5f66f;
+}
+
+.nb-handwritten-desc {
+  font-family: 'Gaegu', var(--font-sans);
+  font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+  font-weight: 700;
+  color: #1e3a8a;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* 메인 2열 스크랩북 레이아웃 */
+.nb-content-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 2.4rem;
+  align-items: start;
+  position: relative;
+  z-index: 4;
+}
+
+.nb-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.55rem;
+}
+
+/* 찢어진 색종이 콜라주 카드 공통 */
+.nb-scrap {
+  position: relative;
+  padding: 1.55rem 1.8rem 1.65rem;
+  border-radius: 4px;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+}
+
+.nb-scrap:hover {
+  transform: rotate(0deg) translateY(-4px) !important;
+  z-index: 6;
+}
+
+/* Beat 01: 핑크 찢어진 종이 스크랩 (레퍼런스 LOCATION & DATE 체리시 박스) */
+.nb-pink-scrap {
+  background: linear-gradient(150deg, #ffb6db 0%, #ffa3d0 100%);
+  transform: rotate(-1.3deg);
+  box-shadow: 0 10px 24px rgba(244, 114, 182, 0.24);
+  border-top: 2px dashed rgba(255, 255, 255, 0.72);
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.72);
+}
+
+/* 겹쳐진 파랑+라임 톱니 타원 스티커 (레퍼런스 青春 스티커) */
+.nb-oval-badge {
+  position: absolute;
+  top: -22px;
+  left: -14px;
+  background: #2563eb;
+  color: #e4ff70;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 0.32rem 1.1rem;
+  border-radius: 50%;
+  border: 3px dashed #d5f66f;
+  transform: rotate(-11deg);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.32);
+  letter-spacing: 0.08em;
+}
+
+/* Beat 02: 스카이블루 찢어진 종이 스크랩 */
+.nb-blue-scrap {
+  background: linear-gradient(150deg, #86cdfb 0%, #6ebef8 100%);
+  transform: rotate(1.1deg);
+  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.24);
+  border-top: 2px dashed rgba(255, 255, 255, 0.75);
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.75);
+}
+
+.nb-big-star-sticker {
+  position: absolute;
+  top: -24px;
+  right: -14px;
+  width: 54px;
+  height: 54px;
+  transform: rotate(14deg);
+  filter: drop-shadow(0 5px 10px rgba(34, 197, 94, 0.28));
+  pointer-events: none;
+}
+
+.nb-scrap-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.3rem;
+}
+
+.nb-scrap-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  color: #1e3a8a;
+  margin-bottom: 0.55rem;
+}
+
+.nb-title-outline {
+  color: #f3ff82;
+  text-shadow:
+    -2px -2px 0 #2563eb,
+     2px -2px 0 #2563eb,
+    -2px  2px 0 #2563eb,
+     2px  2px 0 #2563eb,
+     0px  4px 0 rgba(37, 99, 235, 0.32);
+  letter-spacing: 0.02em;
+}
+
+.nb-scrap-text {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #0f2c52;
+  line-height: 1.72;
+}
+
+.nb-hl-lime {
+  background: #e1fb78;
+  color: #1e3a8a;
+  padding: 0.05rem 0.42rem;
+  border-radius: 6px;
+  font-weight: 800;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.nb-hl-yellow {
+  background: #fff37a;
+  color: #1e3a8a;
+  padding: 0.05rem 0.42rem;
+  border-radius: 6px;
+  font-weight: 800;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.nb-hl-pink {
+  background: #ff8dc7;
+  color: #ffffff;
+  padding: 0.08rem 0.5rem;
+  border-radius: 8px;
+  font-weight: 800;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Beat 03: 라임 옐로우 이벤트 박스 (레퍼런스 EVENT 보고서 특전 박스) */
+.nb-lime-box {
+  position: relative;
+  background: #dcf875;
+  border: 2.5px solid #2563eb;
+  outline: 4px solid #dcf875;
+  border-radius: 6px;
+  padding: 1.35rem 1.6rem;
+  transform: rotate(-0.6deg);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.14);
+  transition: transform 0.25s ease;
+}
+
+.nb-lime-box:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.nb-lime-box-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.nb-lime-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #2563eb;
+  padding: 0.2rem 0.7rem;
+  border-radius: 9999px;
+  letter-spacing: 0.06em;
+}
+
+.nb-lime-title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.nb-lime-text {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #10325e;
+  line-height: 1.65;
+}
+
+/* 하단 블루 HASHTAG 찢어진 종이 + 형광펜 하이라이트 */
+.nb-hashtag-scrap {
+  background: linear-gradient(135deg, #74bff8 0%, #5fb0f2 100%);
+  padding: 1.25rem 1.5rem 1.4rem;
+  border-radius: 4px;
+  transform: rotate(0.9deg);
+  text-align: center;
+  box-shadow: 0 10px 22px rgba(56, 189, 248, 0.22);
+  border-left: 3px dashed rgba(255, 255, 255, 0.65);
+  border-right: 3px dashed rgba(255, 255, 255, 0.65);
+}
+
+.nb-hashtag-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.65rem;
+}
+
+.nb-hashtag-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.nb-tag-hl {
+  font-family: 'Gaegu', var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  background: #f4ff78;
+  padding: 0.15rem 0.72rem;
+  border-radius: 8px;
+  box-shadow: 0 3px 0 rgba(30, 58, 138, 0.14);
+  transition: transform 0.2s ease;
+}
+
+.nb-tag-hl:hover {
+  transform: translateY(-2px) rotate(-2deg);
+}
+
+.nb-tag-hl-pink {
+  background: #ffd4eb;
+  color: #be185d;
+}
+
+/* 우측 컬럼: 테이프 붙은 키비주얼 폴라로이드 + GIFT 스타일 메모 카드 */
+.nb-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2.1rem;
+  align-items: center;
+}
+
+.nb-polaroid-wrap,
+.nb-memo-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+}
+
+/* 반투명 마스킹 테이프 */
+.nb-washi-tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 104px;
+  height: 28px;
+  background: rgba(214, 234, 248, 0.78);
+  border-left: 2px dashed rgba(255, 255, 255, 0.85);
+  border-right: 2px dashed rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 8px rgba(14, 116, 180, 0.12);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.nb-tape-sm {
+  width: 86px;
+  height: 24px;
+  top: -12px;
+  transform: translateX(-50%) rotate(2.5deg);
+}
+
+.nb-polaroid-card.cover-card-box {
+  width: 100%;
+  aspect-ratio: auto;
+  background: #ffffff;
+  padding: 0.85rem 0.85rem 1rem;
+  border-radius: 10px;
+  border: 2px solid #3b82f6;
+  box-shadow: 0 16px 34px rgba(14, 116, 180, 0.18);
+  transform: rotate(1.6deg);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.nb-polaroid-card.cover-card-box:hover {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 0 22px 44px rgba(37, 99, 235, 0.24);
+}
+
+.nb-polaroid-img-frame {
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e6f6ff;
+}
+
+.nb-polaroid-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.nb-polaroid-card:hover .nb-polaroid-img-frame img {
+  transform: scale(1.04);
+}
+
+.nb-polaroid-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.72rem;
+  gap: 0.5rem;
+}
+
+.nb-polaroid-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  letter-spacing: 0.05em;
+}
+
+.nb-polaroid-zoom {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #38bdf8, #f472b6);
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+}
+
+.nb-blue-oval-sparkle {
+  position: absolute;
+  top: -12px;
+  right: -18px;
+  width: 44px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #7dd3fc 0%, #2563eb 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transform: rotate(12deg);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* 우측 하단 화이트 블루라인 메모 카드 (레퍼런스 GIFT 표 완벽 재현) */
+.nb-memo-card {
+  background: #ffffff;
+  border: 2px solid #2563eb;
+  border-radius: 8px;
+  box-shadow: 0 14px 30px rgba(14, 116, 180, 0.16);
+  overflow: hidden;
+  transform: rotate(-0.8deg);
+  transition: transform 0.25s ease;
+}
+
+.nb-memo-card:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.nb-memo-head {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  text-align: center;
+  padding: 0.65rem 1rem;
+  border-bottom: 2px solid #2563eb;
+  letter-spacing: 0.12em;
+  background: #f5faff;
+}
+
+.nb-memo-row {
+  padding: 0.78rem 1rem;
+  text-align: center;
+  border-bottom: 1.5px solid #2563eb;
+}
+
+.nb-memo-row:last-child {
+  border-bottom: none;
+}
+
+.nb-memo-row-title {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #1e3a8a;
+  margin-bottom: 0.25rem;
+}
+
+.nb-memo-row p {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #335c85;
+  line-height: 1.5;
+}
+
+/* 노트북 하단 주석, 3색 날씨 스티커 테이프, ⚠ 순애주의 스탬프 & 돋보기 */
+.nb-bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2.2rem;
+  padding-top: 1.1rem;
+  position: relative;
+  z-index: 4;
+}
+
+.nb-footnotes {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nb-mood-tape {
+  display: inline-flex;
+  transform: rotate(-8deg);
+  box-shadow: 0 6px 14px rgba(14, 116, 180, 0.18);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.nb-mood-tape span {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: #1e3a8a;
+}
+
+.nb-mt-lime { background: #d5f66f; }
+.nb-mt-pink { background: #ff99cc; }
+.nb-mt-sky  { background: #64c2fc; }
+
+.nb-footnote-lines p {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #2c5282;
+  line-height: 1.55;
+}
+
+.nb-bottom-right-deco {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nb-caution-stamp {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e3a8a;
+  background: #ffd6ec;
+  border: 2.5px solid #ff6fb8;
+  padding: 0.25rem 0.85rem;
+  border-radius: 4px;
+  transform: rotate(-5deg);
+  box-shadow: 0 5px 12px rgba(255, 111, 184, 0.24);
+  letter-spacing: 0.04em;
+}
+
+.nb-loupe-svg {
+  width: 105px;
+  height: auto;
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 6px 10px rgba(15, 76, 129, 0.18));
+}
+
+@media (max-width: 960px) {
+  .nb-content-grid {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+  .nb-polaroid-wrap,
+  .nb-memo-wrap {
+    max-width: 460px;
+  }
+  .nb-br-desktop {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .story-notebook {
+    padding: 3.4rem 1.25rem 2.4rem 2.6rem;
+    margin-left: 0.4rem;
+  }
+  .notebook-spiral-rings {
+    left: -14px;
+    width: 40px;
+    background-size: 40px 54px;
+  }
+  .nb-warning-tag {
+    width: 74px;
+    padding: 0.5rem 0.4rem 0.65rem;
+    font-size: 0.6rem;
+    left: 2.2rem;
+    top: -16px;
+  }
+  .nb-warning-tri {
+    width: 38px;
+  }
+  .nb-bead-star {
+    width: 56px;
+    height: 56px;
+    right: -6px;
+  }
+  .nb-loupe-svg {
+    display: none;
+  }
+}
+
+.keyword-tag {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.78);
+  padding: 0.34rem 0.88rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 14px rgba(24, 122, 196, 0.10);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.keyword-tag:hover {
+  border-color: var(--cyan);
+  color: var(--sky-deep);
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.cover-card-box {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 24px 55px rgba(14, 116, 180, 0.24),
+    0 0 36px rgba(255, 255, 255, 0.62);
+  cursor: pointer;
+  position: relative;
+  background: #e6f6ff;
+}
+
+.cover-card-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.cover-card-box:hover img {
+  transform: scale(1.04);
+}
+
+.cover-card-overlay {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  background: rgba(255, 255, 255, 0.90);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  color: var(--sky-deep);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(24, 122, 196, 0.22);
+}
+
+/* -------------------------------------------------------------
+   Section 4: Works Section (10-Columns & 3D Interactive Flip Cards)
+------------------------------------------------------------- */
+.works-section {
+  padding: 100px 0;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.5);
+}
+
+.works-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.view-switcher-box {
+  display: flex;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 0.35rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  gap: 0.35rem;
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-view-toggle {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.62rem 1.38rem;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--text-body);
+  border: none;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.btn-view-toggle:hover {
+  color: var(--sky-deep);
+}
+
+.btn-view-toggle.active {
+  background: var(--grad-soda);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.38);
+}
+
+/* Strict 10-Columns Balanced Grid */
+.strips-grid-10 {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+}
+
+@media (max-width: 1200px) {
+  .strips-grid-10 {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 650px) {
+  .strips-grid-10 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+/* 3D Flip Card Interaction */
+.flip-card-wrapper {
+  perspective: 1000px;
+  cursor: pointer;
+  aspect-ratio: 1 / 3.6;
+  width: 100%;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-style: preserve-3d;
+  border-radius: 16px;
+}
+
+.flip-card-wrapper:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 28px rgba(24, 122, 196, 0.18);
+}
+
+.flip-card-front {
+  background: #ffffff;
+}
+
+.flip-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: -webkit-optimize-contrast;
+  transition: transform 0.3s ease;
+}
+
+.flip-card-wrapper:hover .flip-card-front img {
+  transform: scale(1.04);
+}
+
+/* Card Backside ("1page" Pastel Iridescent Bubble Flip Design) */
+.flip-card-back {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(214, 242, 255, 0.94) 52%, rgba(252, 228, 245, 0.94) 100%);
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 14px 32px rgba(56, 189, 248, 0.28), 0 0 24px rgba(255, 255, 255, 0.7);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 0.6rem;
+  text-align: center;
+  gap: 0.6rem;
+}
+
+.flip-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--sky-deep);
+  background: rgba(125, 211, 252, 0.28);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  letter-spacing: 0.05em;
+}
+
+.flip-page-num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: var(--grad-soda);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.08;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin: 0.25rem 0;
+}
+
+.flip-hint {
+  font-size: 0.74rem;
+  color: var(--text-body);
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.flip-icon {
+  font-size: 1.35rem;
+  color: var(--sky-deep);
+  margin-top: 0.35rem;
+  animation: bounceMini 1.8s infinite ease-in-out;
+}
+
+@keyframes bounceMini {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Smartphone Mockup Continuous High-Def Reader (Pearl Pastel Edition) */
+#works-reader-view {
+  display: none;
+  justify-content: center;
+  padding: 1.5rem 0;
+}
+
+.smartphone-mockup {
+  width: 100%;
+  max-width: 460px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 245, 255, 0.94) 55%, rgba(246, 232, 255, 0.94) 100%);
+  border: 2.5px solid rgba(255, 255, 255, 0.98);
+  border-radius: 44px;
+  padding: 1.5rem 1.15rem 1.25rem;
+  box-shadow:
+    0 30px 75px rgba(14, 116, 180, 0.24),
+    0 0 42px rgba(255, 255, 255, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.smartphone-notch {
+  width: 120px;
+  height: 22px;
+  background: #d7efff;
+  border-radius: 9999px;
+  margin-bottom: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 2px 6px rgba(24, 122, 196, 0.14);
+}
+
+.smartphone-screen {
+  width: 100%;
+  height: 640px;
+  overflow-y: auto;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1.5px solid rgba(186, 230, 253, 0.9);
+  padding: 0;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+
+.smartphone-strips-continuous {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.smartphone-strips-continuous img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: none;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.smartphone-bottom-bar {
+  width: 130px;
+  height: 5px;
+  background: rgba(56, 189, 248, 0.45);
+  border-radius: 9999px;
+  margin-top: 1rem;
+}
+
+/* -------------------------------------------------------------
+   Section 5: Interactive Sandbox Section (Pastel Sky Bubble Lab)
+------------------------------------------------------------- */
+.sandbox-section {
+  padding: 80px 0 100px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.5);
+}
+
+.sandbox-container {
+  background: var(--bg-card);
+  border: 2px solid rgba(255, 255, 255, 0.94);
+  border-radius: 26px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+}
+
+.sandbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.sandbox-controls {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.ctrl-btn {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(186, 230, 253, 0.9);
+  color: var(--text-main);
+  padding: 0.52rem 1.18rem;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  box-shadow: 0 4px 12px rgba(24, 122, 196, 0.08);
+}
+
+.ctrl-btn.active, .ctrl-btn:hover {
+  background: var(--grad-soda);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.36);
+  transform: translateY(-1px);
+}
+
+#live-sandbox-canvas {
+  width: 100%;
+  height: 440px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #8fd6ff 0%, #bde8ff 52%, #e9f8ff 100%);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 4px 20px rgba(24, 122, 196, 0.12);
+  display: block;
+}
+
+/* -------------------------------------------------------------
+   Section 6: Contact Hero Section (Dreamy Iridescent Cloud Card)
+------------------------------------------------------------- */
+.contact-hero-card {
+  background: var(--grad-prism-card);
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  border-radius: 32px;
+  padding: 4rem 2rem;
+  text-align: center;
+  margin-top: 5rem;
+  margin-bottom: 2rem;
+  box-shadow:
+    0 28px 70px rgba(14, 116, 180, 0.20),
+    0 0 45px rgba(255, 255, 255, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+}
+
+.contact-hero-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--grad-soda);
+}
+
+.contact-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 1.15rem;
+  background: rgba(125, 211, 252, 0.24);
+  border: 1.5px solid rgba(56, 189, 248, 0.42);
+  border-radius: 9999px;
+  color: var(--sky-deep);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.contact-email-link {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 3.8rem);
+  font-weight: 700;
+  background: var(--grad-soda);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  display: inline-block;
+  transition: transform 0.25s ease, filter 0.25s ease;
+  word-break: break-all;
+}
+
+.contact-email-link:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 8px 20px rgba(56, 189, 248, 0.35));
+}
+
+.contact-sub {
+  font-size: 1.05rem;
+  color: var(--text-body);
+  max-width: 680px;
+  line-height: 1.8;
+  font-weight: 600;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+/* -------------------------------------------------------------
+   Lightbox Modal (Airy Pastel Sky Frosted Viewer)
+------------------------------------------------------------- */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(110, 196, 252, 0.68);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-modal {
+  width: 90%;
+  max-width: 980px;
+  height: 90vh;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid rgba(255, 255, 255, 0.98);
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(14, 116, 180, 0.28), 0 0 45px rgba(255, 255, 255, 0.65);
+}
+
+.lightbox-header {
+  height: 66px;
+  padding: 0 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid rgba(186, 230, 253, 0.85);
+  background: linear-gradient(90deg, #effaff 0%, #f6f0ff 55%, #fff2f8 100%);
+}
+
+.lightbox-body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  background: #eaf7ff;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  align-self: flex-start;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 16px 42px rgba(14, 116, 180, 0.22);
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.lightbox-nav-btn {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(186, 230, 253, 0.95);
+  color: var(--text-main);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(24, 122, 196, 0.12);
+}
+
+.lightbox-nav-btn:hover {
+  background: var(--grad-soda);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.42);
+}
+
+/* -------------------------------------------------------------
+   Footer (Soft Cloud Mist Glass)
+------------------------------------------------------------- */
+footer {
+  border-top: 1.5px solid rgba(255, 255, 255, 0.85);
+  padding: 4rem 4vw 3rem;
+  position: relative;
+  z-index: 10;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.86) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-big-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.footer-links {
+  display: flex;
+  gap: 3rem;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-col h5 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--sky-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.footer-col a {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-body);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: var(--coral);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(56, 189, 248, 0.22);
+  padding-top: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* -------------------------------------------------------------
+   Responsive Breakpoints
+------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .hero-grid, .story-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .scroll-gauge {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .br-desktop {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 0 1rem;
+  }
+  .nav-links a.nav-item {
+    display: none;
+  }
+  .hero-title {
+    font-size: 2.8rem;
+  }
+  .modal-content {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* =============================================================
+   SECTION: ANIMATED ARTWORK PV + DREAMY PASTEL SKY COVER
+   Moving Webtoon Filmstrip Wall + Pastel Sky Veil + Bubbles
+   ============================================================= */
+#cover.cover-stage {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 5rem 1.5rem 3rem;
+  background: linear-gradient(180deg,
+    #64c1fd 0%,
+    #78ceff 30%,
+    #96dbff 65%,
+    #84d2ff 100%);
+  border-bottom: none;
+}
+
+/* 0-A. Animated Webtoon Artwork PV Background Wall */
+.cover-anime-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1100px;
+}
+
+.cover-anime-stage {
+  position: absolute;
+  inset: -14%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.15rem;
+  transform: rotate(-8.5deg) scale(1.16) translate3d(var(--pv-px, 0px), var(--pv-py, 0px), 0);
+  transform-origin: center center;
+  will-change: transform;
+  animation: coverCameraBreathe 16s ease-in-out infinite alternate;
+}
+
+@keyframes coverCameraBreathe {
+  0%   { filter: saturate(1.06) brightness(1.02); }
+  100% { filter: saturate(1.14) brightness(1.06); }
+}
+
+.pv-col {
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.pv-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.pv-track.pv-up {
+  animation: pvScrollUp var(--pv-dur, 40s) linear infinite;
+}
+
+.pv-track.pv-down {
+  animation: pvScrollDown var(--pv-dur, 44s) linear infinite;
+}
+
+.cover-anime-backdrop.paused .pv-track {
+  animation-play-state: paused !important;
+}
+
+@keyframes pvScrollUp {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, -50%, 0); }
+}
+
+@keyframes pvScrollDown {
+  0%   { transform: translate3d(0, -50%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.pv-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding-bottom: 1.15rem;
+}
+
+.pv-frame {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 32px rgba(14, 116, 180, 0.22);
+  opacity: 0.92;
+}
+
+.pv-frame-hero {
+  border-width: 3px;
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 16px 38px rgba(244, 114, 182, 0.28);
+}
+
+.pv-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 0-B. Dreamy Pastel Sky Glaze Veil (그림은 생생하게 + 중앙 PORTFOLIO는 선명하게) */
+.cover-sky-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 52% at 50% 48%,
+      rgba(104, 196, 253, 0.62) 0%,
+      rgba(128, 208, 255, 0.42) 45%,
+      rgba(116, 200, 253, 0.24) 78%,
+      rgba(102, 192, 252, 0.34) 100%),
+    linear-gradient(180deg,
+      rgba(100, 193, 253, 0.38) 0%,
+      rgba(148, 217, 255, 0.20) 48%,
+      rgba(132, 210, 255, 0.45) 88%,
+      rgba(136, 211, 255, 0.88) 100%);
+  backdrop-filter: blur(1.2px);
+  -webkit-backdrop-filter: blur(1.2px);
+}
+
+/* Live PV Play / Pause Toggle Pill */
+.cover-pv-toggle {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.8rem;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.46rem 1.05rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  color: #0284c7;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 8px 22px rgba(14, 116, 180, 0.2);
+  transition: all 0.25s ease;
+}
+
+.cover-pv-toggle:hover {
+  background: #ffffff;
+  color: var(--coral);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(244, 114, 182, 0.32);
+}
+
+.pv-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5da9;
+  box-shadow: 0 0 8px rgba(255, 93, 169, 0.8);
+  animation: pvDotPulse 1.4s ease-in-out infinite;
+}
+
+.cover-pv-toggle.is-paused .pv-live-dot {
+  background: #94a3b8;
+  box-shadow: none;
+  animation: none;
+}
+
+@keyframes pvDotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.35); opacity: 0.55; }
+}
+
+@media (max-width: 900px) {
+  .cover-anime-stage {
+    grid-template-columns: repeat(3, 1fr);
+    inset: -12%;
+    gap: 0.8rem;
+  }
+  .pv-col-1,
+  .pv-col-5 {
+    display: none;
+  }
+  .cover-pv-toggle {
+    right: 1rem;
+    bottom: 1.1rem;
+  }
+}
+
+#cover-bubble-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+.cover-pure-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  user-select: none;
+  pointer-events: none;
+  gap: 0;
+}
+
+/* 레퍼런스: 상단 소속/이름 2줄 텍스트 */
+.cover-sub-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.82rem, 1.6vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow:
+    0 1px 4px rgba(14, 116, 180, 0.28),
+    0 0 18px rgba(255, 255, 255, 0.9);
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+}
+
+/* 레퍼런스: PORTFOLIO 대제목 — Pacifico 손글씨 느낌, 순백 뽀얀 구름체 */
+.cover-pure-title.bubble-title {
+  display: block;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  font-family: 'Pacifico', 'Fredoka', cursive;
+  font-size: clamp(4rem, 13vw, 10rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  margin: 0.1em 0;
+  padding: 0;
+  pointer-events: none;
+  color: #ffffff;
+  text-shadow:
+    0 0 22px rgba(255, 255, 255, 1),
+    0 4px 24px rgba(14, 116, 180, 0.30),
+    0 8px 40px rgba(56, 189, 248, 0.42),
+    0 2px 0 rgba(190, 234, 255, 0.55);
+}
+
+/* 개별 글자 — 클릭 가능, 호버 & 둥실 애니메이션 */
+.bubble-letter {
+  display: inline-block;
+  position: relative;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  padding: 0 0.01em;
+  color: #ffffff;
+  text-shadow:
+    0 0 20px rgba(255, 255, 255, 1),
+    0 4px 20px rgba(14, 116, 180, 0.28),
+    0 8px 36px rgba(56, 189, 248, 0.46),
+    0 12px 50px rgba(130, 210, 255, 0.34);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+.bubble-letter:hover {
+  transform: translateY(-18px) scale(1.25) rotate(-4deg);
+}
+.bubble-letter:nth-child(even):hover {
+  transform: translateY(-18px) scale(1.25) rotate(4deg);
+}
+
+.bubble-letter.bubble-drift {
+  animation: bubble-letter-drift 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards !important;
+  pointer-events: none !important;
+}
+
+.bubble-letter.bubble-land {
+  animation: bubble-letter-land 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+}
+
+@keyframes bubble-letter-drift {
+  0%   { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+  12%  { transform: translateY(-30px) scale(1.35) rotate(-8deg); opacity: 1; }
+  38%  { transform: translateY(-130px) scale(1.2) rotate(10deg); opacity: 0.95; }
+  65%  { transform: translateY(-280px) scale(1.05) rotate(-10deg); opacity: 0.8; }
+  85%  { transform: translateY(-420px) scale(0.85) rotate(14deg); opacity: 0.5; }
+  100% { transform: translateY(-580px) scale(0.5) rotate(-18deg); opacity: 0; }
+}
+
+@keyframes bubble-letter-land {
+  0%   { transform: translateY(-55px) scale(0.4); opacity: 0; }
+  60%  { transform: translateY(8px) scale(1.18); opacity: 1; }
+  85%  { transform: translateY(-3px) scale(0.97); }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* 레퍼런스: 날짜 텍스트 */
+.cover-date-row {
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 2vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.36em;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow:
+    0 1px 6px rgba(14, 116, 180, 0.28),
+    0 0 18px rgba(255, 255, 255, 0.85);
+  margin-top: 0.6rem;
+}
+
+/* 힌트 필 */
+.cover-pop-hint {
+  margin-top: 1.4rem;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  border-radius: 9999px;
+  padding: 0.4rem 1.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: #0369a1;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
+  pointer-events: none;
+}
+
+/* 엔터 버튼 */
+.cover-enter-action {
+  position: relative;
+  z-index: 3;
+  margin-top: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1.9rem;
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  border-radius: 9999px;
+  color: #0284c7;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 28px rgba(24, 122, 196, 0.24);
+}
+
+.cover-enter-action:hover {
+  background: var(--grad-soda);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 12px 35px rgba(56, 189, 248, 0.45);
+  transform: translateY(-3px);
+}
+
+.cover-enter-action .enter-arrow {
+  display: inline-block;
+  animation: bounce-arrow 1.6s infinite ease-in-out;
+}
+
+@keyframes bounce-arrow {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(5px); }
+}
+
+@media (max-width: 768px) {
+  #cover.cover-stage { padding: 4rem 1rem 2rem; }
+  .cover-pure-title.bubble-title { white-space: normal; font-size: clamp(3.2rem, 18vw, 7rem); }
+}
+
+/* =============================================================
+   TOAST NOTIFICATION COMPONENT (Pastel Sky Bubble Glass)
+   ============================================================= */
+.toast-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  pointer-events: none;
+  max-width: calc(100vw - 2rem);
+}
+
+.toast-item {
+  pointer-events: auto;
+  position: relative;
+  min-width: 320px;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  border-radius: 18px;
+  padding: 1.1rem 1.25rem 1.25rem;
+  box-shadow:
+    0 18px 42px rgba(14, 116, 180, 0.22),
+    0 0 0 1px rgba(125, 211, 252, 0.45);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  color: var(--text-main);
+  overflow: hidden;
+  transform: translateX(120%);
+  opacity: 0;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+.toast-item.active {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.toast-item.exit {
+  transform: translateX(120%);
+  opacity: 0;
+}
+
+.toast-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgba(125, 211, 252, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: var(--sky-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.toast-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.toast-title {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toast-desc {
+  font-size: 0.84rem;
+  color: var(--text-body);
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.toast-close {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.2rem;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.toast-close:hover {
+  color: var(--coral);
+}
+
+.toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--grad-soda);
+  transform-origin: left;
+  animation: toast-timer 3s linear forwards;
+}
+
+@keyframes toast-timer {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (max-width: 600px) {
+  .toast-container {
+    bottom: 1.25rem;
+    right: 1rem;
+    left: 1rem;
+    max-width: calc(100% - 2rem);
+  }
+  .toast-item {
+    min-width: 0;
+    width: 100%;
+  }
+}

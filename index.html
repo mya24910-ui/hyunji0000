@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김현지 웹툰 포트폴리오 — Playful Ground Edition</title>
+  
+  <meta name="description" content="정화예술대학교 웹툰애니메이션전공 김현지의 인터랙티브 웹툰 포트폴리오 (순애클럽 1화 102컷 완작 / Playful Ground Aurora Edition)." />
+
+  <!-- Cute & Readable Web Fonts (Fredoka, Nunito, Pacifico, Jua, Bagel Fat One, Gowun Dodum + NanumSquareRound) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@700&family=Gowun+Dodum&family=Jua&family=Nunito:wght@500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
+  <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-round.css" rel="stylesheet" />
+
+  <!-- Design System Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ========================================================================= -->
+  <!-- 0. BACKGROUND & GRAIN OVERLAY -->
+  <!-- ========================================================================= -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ========================================================================= -->
+  <!-- 1. CUSTOM CURSOR -->
+  <!-- ========================================================================= -->
+  <div id="custom-cursor" aria-hidden="true"></div>
+  <div id="custom-cursor-dot" aria-hidden="true"></div>
+
+  <!-- ========================================================================= -->
+  <!-- 2. SOUND CONSENT INTRO MODAL -->
+  <!-- ========================================================================= -->
+  <div id="sound-modal" role="dialog" aria-modal="true" aria-label="사운드 설정 모달">
+    <div class="modal-content">
+      <h2 class="modal-title">EXPERIENCE WITH SOUND?</h2>
+      <p class="modal-desc">
+        김현지 웹툰 포트폴리오에 오신 것을 환영합니다!<br class="br-desktop" />
+        몽환적인 앰비언트 신디사이저와 함께 감상하시면<br class="br-desktop" />
+        더욱 생생한 청춘 로맨스 감정을 느끼실 수 있습니다.
+      </p>
+      <div class="modal-buttons">
+        <button id="btn-sound-yes" class="btn-choice btn-yes">
+          ENABLE SOUND 🔊
+        </button>
+        <button id="btn-sound-no" class="btn-choice btn-no">
+          MUTE 🔇
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 3. NAVIGATION HEADER -->
+  <!-- ========================================================================= -->
+  <header class="header">
+    <a href="#cover" class="brand">
+      <div class="brand-symbol"></div>
+      <div class="brand-text">
+        KIM HYUNJI<span>/ SOONAE CLUB</span>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#cover" class="nav-item nav-cover-pill">COVER 🫧</a>
+      <a href="#hero" class="nav-item">INTRO</a>
+      <a href="#about" class="nav-item">ABOUT</a>
+      <a href="#story" class="nav-item">STORY</a>
+      <a href="#works" class="nav-item">WORKS (102 CUTS)</a>
+      <a href="#sandbox" class="nav-item">SANDBOX</a>
+      <a href="#contact" class="nav-item nav-contact-pill">CONTACT ✉</a>
+      
+      <!-- Audio Toggle Button -->
+      <button id="sound-toggle" class="sound-toggle-btn" title="사운드 켜기/끄기">
+        <div class="sound-icon-bar" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <span class="sound-status">SOUND ON</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 4. RIGHT FIXED SCROLL GAUGE (오로라 소다 게이지) -->
+  <!-- ========================================================================= -->
+  <aside class="scroll-gauge" aria-label="스크롤 진행도">
+    <div class="gauge-badge" id="gauge-badge">0%</div>
+    <div class="gauge-track">
+      <div class="gauge-fill" id="gauge-fill"></div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- 5. MAIN CONTENT -->
+  <!-- ========================================================================= -->
+  <main>
+
+    <!-- SECTION 0: ANIMATED ARTWORK PV & DREAMY PASTEL SKY COVER -->
+    <section id="cover" class="cover-stage">
+      <!-- 0-A. Animated Webtoon Artwork PV Background Wall (5-Column Kinetic Filmstrips) -->
+      <div class="cover-anime-backdrop" id="cover-anime-backdrop" aria-hidden="true">
+        <div class="cover-anime-stage" id="cover-anime-stage">
+
+          <!-- Column 1: Upward Strip (01 & 06) -->
+          <div class="pv-col pv-col-1">
+            <div class="pv-track pv-up" style="--pv-dur: 38s;">
+              <div class="pv-group">
+                <div class="pv-frame"><img src="assets/works_hd/strip-01.png" alt="" /></div>
+                <div class="pv-frame"><img src="assets/works_hd/strip-06.png" alt="" /></div>
+              </div>
+              <div class="pv-group" aria-hidden="true">
+                <div class="pv-frame"><img src="assets/works_hd/strip-01.png" alt="" /></div>
+                <div class="pv-frame"><img src="assets/works_hd/strip-06.png" alt="" /></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Downward Showcase (Key Visual + 02 & 07) -->
+          <div class="pv-col pv-col-2">
+            <div class="pv-track pv-down" style="--pv-dur: 46s;">
+              <div class="pv-group">
+                <div class="pv-frame pv-frame-hero"><img src="assets/cover-sunae.png" alt="" /></div>
+                <div class="pv-frame"><img src="assets/works_hd/strip-02.png" alt="" /></div>
+                <div class="pv-frame"><img src="assets/works_hd/strip-07.png" alt="" /></div>
+              </div>
+              <div class="pv-group" aria-hidden="true">
+                <div class="pv-frame pv-frame-hero"><img src="assets/cover-sunae.png" alt="" /></div>
+                <div class="pv-frame"><img src="assets/works_hd/strip-02.png" alt="" /></div>
+                <div class="pv-frame"><img src="assets/works_hd/strip-07.png" alt="" /></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3 (Center): Gentle Upward Strip (03 & 08) -->
+          <div class="pv-col pv-col-3">
+            <div class="pv-track pv-up" style="--pv-dur: 52s;">
+              <div class="pv-group">
+                <div class="pv-frame"><img src="assets/works_hd/strip-03.png" alt="" /></div>
+                <div class="pv-frame"><img src="assets/works_hd/strip-08.png" alt="" /></div>
+              </div>
+              <div class="pv-group" aria-hidden="true">
+                <div class="pv-frame"><img src="assets/works_hd/strip-03.png" alt="" /></div>
+                <div class="pv-frame"><img src="assets/works_hd/strip-08.png" alt="" /></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 4: Downward Showcase (Hero Character + 04 & 09) -->
+          <div class="pv-col pv-col-4">
+            <div class="pv-track pv-down" style="--pv-dur: 42s;">
+              <div class="pv-group">
+                <div class="pv-frame pv-frame-hero"><img src="assets/hero-character.jpg" alt="" /></div>
+                <div class="pv-frame"><img src="assets/works_hd/strip-04.png" alt="" /></div>
+                <div class="pv-frame"><img src="assets/works_hd/strip-09.png" alt="" /></div>
+              </div>
+              <div class="pv-group" aria-hidden="true">
+                <div class="pv-frame pv-frame-hero"><img src="assets/hero-character.jpg" alt="" /></div>
+                <div class="pv-frame"><img src="assets/works_hd/strip-04.png" alt="" /></div>
+                <div class="pv-frame"><img src="assets/works_hd/strip-09.png" alt="" /></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 5: Upward Strip (05 & 10) -->
+          <div class="pv-col pv-col-5">
+            <div class="pv-track pv-up" style="--pv-dur: 35s;">
+              <div class="pv-group">
+                <div class="pv-frame"><img src="assets/works_hd/strip-05.png" alt="" /></div>
+                <div class="pv-frame"><img src="assets/works_hd/strip-10.png" alt="" /></div>
+              </div>
+              <div class="pv-group" aria-hidden="true">
+                <div class="pv-frame"><img src="assets/works_hd/strip-05.png" alt="" /></div>
+                <div class="pv-frame"><img src="assets/works_hd/strip-10.png" alt="" /></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 0-B. Dreamy Pastel Sky Atmospheric Glaze Overlay -->
+      <div class="cover-sky-veil" aria-hidden="true"></div>
+
+      <!-- 0-C. Floating Interactive Bubble Canvas -->
+      <canvas id="cover-bubble-canvas"></canvas>
+
+      <!-- Center Dreamy Typography: EXACT Reference Match -->
+      <div class="cover-pure-content">
+
+        <!-- Sub-title (레퍼런스: 상단 소속 텍스트 2줄) -->
+        <div class="cover-sub-pill">
+          <span>정화예술대학교 웹툰애니메이션전공</span>
+          <span>KIM HYUNJI</span>
+        </div>
+
+        <!-- PORTFOLIO Title: 한 줄 중앙 정렬, 레퍼런스 손글씨 느낌 -->
+        <h1 class="cover-pure-title bubble-title" id="bubble-portfolio-title" aria-label="PORTFOLIO">
+          <span class="bubble-letter" data-index="0">P</span><!--
+       --><span class="bubble-letter" data-index="1">O</span><!--
+       --><span class="bubble-letter" data-index="2">R</span><!--
+       --><span class="bubble-letter" data-index="3">T</span><!--
+       --><span class="bubble-letter" data-index="4">F</span><!--
+       --><span class="bubble-letter" data-index="5">O</span><!--
+       --><span class="bubble-letter" data-index="6">L</span><!--
+       --><span class="bubble-letter" data-index="7">I</span><!--
+       --><span class="bubble-letter" data-index="8">O</span>
+        </h1>
+
+        <!-- Date (레퍼런스: 하단 날짜) -->
+        <div class="cover-date-row">
+          <span>0 1 · 0 6 · 2 0 2 6</span>
+        </div>
+
+      </div>
+
+      <!-- Bottom Enter / Scroll Indicator -->
+      <a href="#hero" class="cover-enter-action" title="포트폴리오 본문으로 스크롤">
+        <span class="enter-text">ENTER PORTFOLIO</span>
+        <span class="enter-arrow">↓</span>
+      </a>
+
+      <!-- Live PV Motion Toggle Pill -->
+      <button id="cover-pv-toggle" class="cover-pv-toggle" type="button" title="배경 애니메이션 재생/일시정지">
+        <span class="pv-live-dot" aria-hidden="true"></span>
+        <span class="pv-toggle-label">LIVE PV</span>
+      </button>
+    </section>
+
+
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="hero-section">
+      <div class="hero-grid">
+        
+        <!-- Left: Typography & Intro Info -->
+        <div>
+          <div class="hero-tag">
+            <span>✨ WEBTOON & ANIMATION · 2024 ARCHIVE</span>
+          </div>
+
+          <h1 class="hero-title">
+            SOONAE<br />
+            <span class="highlight">CLUB</span>
+          </h1>
+
+          <p class="hero-desc">
+            청량한 탄산수처럼 톡톡 튀는 감정선과 섬세한 컷 호흡을 담아낸<br class="br-desktop" />
+            <strong>정화예술대학교 웹툰애니메이션전공 김현지</strong>의 인터랙티브 웹툰 포트폴리오.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#about" class="btn-primary-neon">
+              <span>작가 소개 보기</span>
+              <span>↓</span>
+            </a>
+            <a href="#works" class="btn-secondary-dark">
+              <span>작업 결과물 (102컷)</span>
+            </a>
+          </div>
+
+          <div class="hero-meta-row">
+            <div class="meta-item">
+              <span class="meta-label">CREATOR</span>
+              <span class="meta-val">김현지 (Kim Hyunji)</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">SCHOOL / MAJOR</span>
+              <span class="meta-val">정화예대 웹툰애니 2학년</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">WORK SCALE</span>
+              <span class="meta-val">순애클럽 1화 102컷 완작</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Character Frame -->
+        <div class="hero-visual-card">
+          <div class="hero-character-frame">
+            <img src="assets/hero-character.jpg" alt="순애클럽 메인 캐릭터 (서하 & 우리)" class="hero-character-img" />
+          </div>
+          <div class="floating-badge floating-top-right">
+            <span>♥ 청춘 로맨스</span>
+          </div>
+          <div class="floating-badge floating-bottom-left">
+            <span>✨ 1인 작가 전 공정 완작</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- SECTION 2: ABOUT / PROFILE (⭐ 자기소개 섹션을 히어로 바로 뒤로 배치!) -->
+    <!-- ======================================================================= -->
+    <section id="about" class="about-section">
+      <div class="section-header">
+        <span class="section-pretitle">PROFILE & SPECIFICATION</span>
+        <h2 class="section-title">작가 소개 & 스펙 아카이브</h2>
+        <p class="section-desc">
+          아래의 <strong>[ 김 ] [ 현 ] [ 지 ]</strong> 카드를 마우스로 올리거나 터치하면<br class="br-desktop" />
+          3D로 뒤집히며 상세 프로필이 나타납니다!
+        </p>
+      </div>
+
+      <!-- 3-Character Interactive 3D Flip Cards Grid -->
+      <div class="name-cards-grid">
+        
+        <!-- Card 1: 김 -->
+        <div class="name-flip-card" role="button" tabindex="0" title="마우스를 올리면 학력 및 인적사항이 나타납니다">
+          <div class="name-card-inner">
+            <!-- Front: 김 -->
+            <div class="name-card-front">
+              <div class="name-deco-sparkle">✦</div>
+              <span class="name-char">김</span>
+              <div class="name-card-front-footer">
+                <span class="name-roman">KIM</span>
+                <span class="name-flip-hint-badge">FLIP ↻</span>
+              </div>
+            </div>
+            <!-- Back: 학력 및 인적사항 -->
+            <div class="name-card-back">
+              <span class="card-back-badge">ACADEMIC & ID</span>
+              <h4 class="card-back-title">학력 및 인적</h4>
+              <p class="card-back-desc">
+                <strong>정화예술대학교 2학년</strong><br />
+                웹툰애니메이션전공<br />
+                학번: <strong>252105017</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: 현 -->
+        <div class="name-flip-card" role="button" tabindex="0" title="마우스를 올리면 지망 및 주 장르가 나타납니다">
+          <div class="name-card-inner">
+            <!-- Front: 현 -->
+            <div class="name-card-front">
+              <div class="name-deco-sparkle" style="color: var(--coral);">♥</div>
+              <span class="name-char" style="background: var(--grad-sunset); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">현</span>
+              <div class="name-card-front-footer">
+                <span class="name-roman">HYUN</span>
+                <span class="name-flip-hint-badge" style="color: var(--coral); background: rgba(251, 207, 232, 0.4); border-color: rgba(232, 101, 160, 0.4);">FLIP ↻</span>
+              </div>
+            </div>
+            <!-- Back: 지망 및 장르 -->
+            <div class="name-card-back" style="border-color: rgba(251, 207, 232, 0.95);">
+              <span class="card-back-badge" style="color: var(--coral); background: rgba(251, 207, 232, 0.45); border-color: rgba(232, 101, 160, 0.4);">AIM & GENRES</span>
+              <h4 class="card-back-title" style="color: var(--coral);">지망 & 주 장르</h4>
+              <p class="card-back-desc">
+                <strong>웹툰작가 지망</strong><br />
+                주요 장르: <strong>일상 · 코믹 · 로맨스</strong><br />
+                톡톡 튀는 청춘 감정선 연출
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: 지 -->
+        <div class="name-flip-card" role="button" tabindex="0" title="마우스를 올리면 작업 가능 범위가 나타납니다">
+          <div class="name-card-inner">
+            <!-- Front: 지 -->
+            <div class="name-card-front">
+              <div class="name-deco-sparkle" style="color: var(--lemon);">★</div>
+              <span class="name-char" style="background: var(--grad-cyan-lemon); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">지</span>
+              <div class="name-card-front-footer">
+                <span class="name-roman">JI</span>
+                <span class="name-flip-hint-badge" style="color: var(--lemon); background: rgba(254, 240, 138, 0.45); border-color: rgba(214, 148, 20, 0.4);">FLIP ↻</span>
+              </div>
+            </div>
+            <!-- Back: 작업 역량 -->
+            <div class="name-card-back" style="border-color: rgba(254, 240, 138, 0.95);">
+              <span class="card-back-badge" style="color: var(--lemon); background: rgba(254, 240, 138, 0.45); border-color: rgba(214, 148, 20, 0.4);">CAPABILITY</span>
+              <h4 class="card-back-title" style="color: var(--lemon);">작업 가능 범위</h4>
+              <p class="card-back-desc">
+                <strong>1인 작가 전 공정</strong> 완작 or<br />
+                <strong>선화 · 후반 보정</strong> 파트작가<br />
+                102컷 완작 검증 파이프라인
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Specification Details Grid (Completed & In Progress Projects) -->
+      <div class="about-spec-grid">
+        
+        <!-- Block 1: 작업 완료 (end) -->
+        <div class="spec-block">
+          <span class="spec-block-title">COMPLETED PROJECTS (작업 end)</span>
+          <div class="project-stat-grid">
+            <div class="project-stat-box">
+              <div>
+                <h4>순애클럽 1화</h4>
+                <p>정규 단독 완결본 (기획~보정 전 공정)</p>
+              </div>
+              <div class="cut-badge">102컷</div>
+            </div>
+            <div class="project-stat-box">
+              <div>
+                <h4>할로윈 팀작업</h4>
+                <p>팀 프로젝트 파트 작화 (선화·보정)</p>
+              </div>
+              <div class="cut-badge" style="background: var(--grad-sunset);">50컷</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Block 2: 작업 진행 (ing) -->
+        <div class="spec-block">
+          <span class="spec-block-title">IN PROGRESS (작업 ing)</span>
+          <div class="project-stat-grid">
+            <div class="project-stat-box">
+              <div>
+                <h4>외계인탐구동아리</h4>
+                <p style="color: var(--cyan); font-weight: 600;">1~3화 연재 작업 중</p>
+              </div>
+              <span class="keyword-tag" style="border-color: var(--cyan); color: var(--cyan);">연재중</span>
+            </div>
+            <div class="project-stat-box">
+              <div>
+                <h4>헤비메탈 저는 몰라요!</h4>
+                <p style="color: var(--coral); font-weight: 600;">신작 기획 및 콘티 작업</p>
+              </div>
+              <span class="keyword-tag" style="border-color: var(--coral); color: var(--coral);">기획중</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- SECTION 3: STORY NARRATIVE (YOUTH SCRAPBOOK SPIRAL NOTEBOOK EDITION) -->
+    <!-- ======================================================================= -->
+    <section id="story" class="story-section">
+      <div class="story-notebook">
+
+        <!-- Left Metallic Spiral Wire Binding -->
+        <div class="notebook-spiral-rings" aria-hidden="true"></div>
+
+        <!-- Top-Left Pink Bookmark Tag (YOUTH WARNING) -->
+        <div class="nb-warning-tag" aria-hidden="true">
+          <svg class="nb-warning-tri" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4L60 52H4L32 4Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M32 18L34.5 31L46 27L36 35L45 45L32 38L19 45L28 35L18 27L29.5 31L32 18Z" fill="#ff6fb8"/>
+          </svg>
+          <span>YOUTH<br />WARNING</span>
+        </div>
+
+        <!-- Top-Right Beaded Star Doodle & Meta -->
+        <div class="nb-top-meta">
+          <span>2026 SOONAE CLUB · EPISODE 01</span>
+        </div>
+
+        <svg class="nb-bead-star" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+          <circle cx="45" cy="12" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+          <circle cx="52" cy="24" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+          <circle cx="65" cy="30" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+          <circle cx="77" cy="35" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+          <circle cx="66" cy="46" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+          <circle cx="60" cy="59" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+          <circle cx="64" cy="73" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+          <circle cx="50" cy="65" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+          <circle cx="37" cy="68" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+          <circle cx="25" cy="74" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+          <circle cx="30" cy="59" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+          <circle cx="23" cy="46" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+          <circle cx="13" cy="36" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+          <circle cx="27" cy="31" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+          <circle cx="38" cy="24" r="4.5" stroke="#2563eb" stroke-width="2" fill="#e0f2fe"/>
+        </svg>
+
+        <!-- Decorative Scattered Mini Stickers -->
+        <span class="nb-deco-flower-star nb-deco-1" aria-hidden="true">✿</span>
+        <span class="nb-deco-mini-star nb-deco-2" aria-hidden="true">★</span>
+        <span class="nb-deco-mini-star nb-deco-3" aria-hidden="true">✦</span>
+        <span class="nb-deco-burst-stamp nb-stamp-pink" aria-hidden="true">✺</span>
+        <span class="nb-deco-burst-stamp nb-stamp-blue" aria-hidden="true">✺</span>
+
+        <!-- Collage Cut-Out Title Area -->
+        <header class="nb-header">
+          <h2 class="nb-collage-title" aria-label="스토리 소개 — 순애클럽">
+            <span class="nb-title-line-1">
+              <span class="nb-cut nb-cut-pink">스</span>
+              <span class="nb-cut nb-cut-cobalt">토</span>
+              <span class="nb-cut-box nb-box-mint">리</span>
+              <span class="nb-cut-box nb-box-sky">소</span>
+              <span class="nb-cut nb-cut-pink-alt">개</span>
+            </span>
+            <span class="nb-title-line-2">
+              <span class="nb-sub-sticker">순애클럽 1화 ✨</span>
+            </span>
+          </h2>
+
+          <div class="nb-subtitle-wrap">
+            <span class="nb-doodle-badge" aria-hidden="true">🫧</span>
+            <p class="nb-handwritten-desc">
+              서로 다른 상처를 지닌 소년과 소녀가 만나 마음을 열어가는<br class="nb-br-desktop" />
+              순애클럽 1화의 감정선 전개 흐름입니다.
+            </p>
+          </div>
+        </header>
+
+        <!-- Main 2-Column Scrapbook Layout -->
+        <div class="nb-content-grid">
+
+          <!-- LEFT COLUMN: Torn Paper Story Beats + Lime Event Box + Hashtag Tape -->
+          <div class="nb-left-col">
+
+            <!-- Beat 01: Pink Torn Paper Collage Scrap + Overlapping 青춘/순애 Badge -->
+            <article class="nb-scrap nb-pink-scrap">
+              <div class="nb-oval-badge" aria-hidden="true">
+                <span>순애</span>
+              </div>
+              <div class="nb-scrap-meta">BEAT 01 · ENCOUNTER</div>
+              <h3 class="nb-scrap-title nb-title-outline">만남과 도움의 손길</h3>
+              <p class="nb-scrap-text">
+                “친구들과 싸운 문제로 힘들어하던 <mark class="nb-hl-lime">우리</mark>에게 <mark class="nb-hl-lime">서하</mark>가 도움의 손길을 내민다.<br class="nb-br-desktop" />
+                이때까지만 해도 우리는 서하에게 아무 생각이 없었는데…”
+              </p>
+            </article>
+
+            <!-- Beat 02: Sky-Blue Torn Paper Collage Scrap + Yellow Star Sticker -->
+            <article class="nb-scrap nb-blue-scrap">
+              <svg class="nb-big-star-sticker" viewBox="0 0 64 64" aria-hidden="true">
+                <polygon points="32,4 40,22 60,24 45,38 49,58 32,48 15,58 19,38 4,24 24,22" fill="#fff07a" stroke="#22c55e" stroke-width="4" stroke-linejoin="round"/>
+              </svg>
+              <div class="nb-scrap-meta">BEAT 02 · COMFORT</div>
+              <h3 class="nb-scrap-title">진중한 조언과 위로</h3>
+              <p class="nb-scrap-text">
+                “엄마와의 갈등 문제로 스트레스를 받던 <mark class="nb-hl-yellow">우리</mark>에게 <mark class="nb-hl-yellow">서하</mark>가<br class="nb-br-desktop" />
+                자신의 가족이야기를 들려주며 진중하게 조언을 하자”
+              </p>
+            </article>
+
+            <!-- Beat 03: Lime-Green Event/Highlight Box (Reference EVENT Box) -->
+            <article class="nb-lime-box">
+              <div class="nb-lime-box-head">
+                <span class="nb-lime-pill">BEAT 03</span>
+                <h3 class="nb-lime-title">묘한 감정의 시작</h3>
+              </div>
+              <p class="nb-lime-text">
+                “우리는 서하에게 <mark class="nb-hl-pink">묘한 감정</mark>을 느끼기 시작한다.”
+              </p>
+            </article>
+
+            <!-- Hashtag Strip (Reference Blue Torn Strip with Yellow Highlighter) -->
+            <div class="nb-hashtag-scrap">
+              <span class="nb-hashtag-label">HASHTAG</span>
+              <div class="nb-hashtag-list">
+                <span class="nb-tag-hl">#서하</span>
+                <span class="nb-tag-hl">#엄마와의_갈등</span>
+                <span class="nb-tag-hl">#가족이야기</span>
+                <span class="nb-tag-hl nb-tag-hl-pink">#묘한_감정</span>
+                <span class="nb-tag-hl">#청춘로맨스</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN: Taped Key Visual Polaroid + Taped GIFT-Style Story Memo Card -->
+          <div class="nb-right-col">
+
+            <!-- Taped Polaroid Key Visual (Clickable Lightbox) -->
+            <div class="nb-polaroid-wrap">
+              <div class="nb-washi-tape" aria-hidden="true"></div>
+              <div class="cover-card-box nb-polaroid-card" onclick="window.Lightbox.open('assets/cover-sunae.png', '순애클럽 대표 키비주얼')" title="클릭하여 키비주얼 원본 크게보기">
+                <div class="nb-polaroid-img-frame">
+                  <img src="assets/cover-sunae.png" alt="순애클럽 대표 키비주얼" />
+                </div>
+                <div class="nb-polaroid-caption">
+                  <span class="nb-polaroid-title">SOONAE CLUB KEY VISUAL</span>
+                  <span class="nb-polaroid-zoom">확대보기 🔍</span>
+                </div>
+              </div>
+              <span class="nb-blue-oval-sparkle" aria-hidden="true">✦</span>
+            </div>
+
+            <!-- Taped White Blue-Bordered Memo Card (Exact Reference GIFT Table Style) -->
+            <div class="nb-memo-wrap">
+              <div class="nb-washi-tape nb-tape-sm" aria-hidden="true"></div>
+              <div class="nb-memo-card">
+                <div class="nb-memo-head">STORY LOG</div>
+                <div class="nb-memo-row">
+                  <div class="nb-memo-row-title">☀ 등장인물</div>
+                  <p>우리 &amp; 서하 · 서로의 상처를 보듬는 청춘 로맨스</p>
+                </div>
+                <div class="nb-memo-row">
+                  <div class="nb-memo-row-title">☁ 갈등 포인트</div>
+                  <p>친구와의 다툼 + 엄마와의 갈등 + 서하의 가족이야기</p>
+                </div>
+                <div class="nb-memo-row">
+                  <div class="nb-memo-row-title">❄ 감정 변화</div>
+                  <p>무심한 첫 만남 → 진중한 위로 → 묘한 설렘의 시작</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Bottom Scrapbook Footnotes, 3-Color Tape & Stamps -->
+        <footer class="nb-bottom-bar">
+          <div class="nb-footnotes">
+            <div class="nb-mood-tape" aria-hidden="true">
+              <span class="nb-mt-lime">❄</span>
+              <span class="nb-mt-pink">☁</span>
+              <span class="nb-mt-sky">☂</span>
+            </div>
+            <div class="nb-footnote-lines">
+              <p>* 순애클럽 1화 102컷 단독 완작 기준 감정선 요약</p>
+              <p>* 우측 키비주얼을 클릭하면 원본 고화질로 크게 감상할 수 있습니다</p>
+            </div>
+          </div>
+
+          <div class="nb-bottom-right-deco">
+            <div class="nb-caution-stamp">⚠ 순애주의</div>
+            <svg class="nb-loupe-svg" viewBox="0 0 120 76" fill="none" aria-hidden="true">
+              <circle cx="42" cy="40" r="28" fill="rgba(255,255,255,0.45)" stroke="#94a3b8" stroke-width="4.5"/>
+              <circle cx="42" cy="40" r="23" stroke="rgba(186,230,253,0.9)" stroke-width="2"/>
+              <path d="M27 28C31 23 38 21 44 22" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+              <line x1="69" y1="35" x2="114" y2="28" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+              <line x1="69" y1="35" x2="114" y2="28" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </footer>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- SECTION 4: WORKS (102 CUTS 3D FLIP GALLERY & CONTINUOUS HD READER) -->
+    <!-- ======================================================================= -->
+    <section id="works" class="works-section">
+      <div class="works-header-row">
+        <div>
+          <span class="section-pretitle">PORTFOLIO MAIN WORKS</span>
+          <h2 class="section-title">작업 결과물</h2>
+          <p class="section-desc">
+            마우스를 카드에 올리면 <strong>3D 플립 인터랙션(1page~10page)</strong>이 펼쳐집니다!<br class="br-desktop" />
+            클릭 시 고화질 확대 감상과 스마트폰 정주행 리더기 모드를 지원합니다.
+          </p>
+        </div>
+
+        <!-- Switcher Buttons -->
+        <div class="view-switcher-box">
+          <button id="view-grid-btn" class="btn-view-toggle active">
+            스트립 10열 3D 갤러리
+          </button>
+          <button id="view-reader-btn" class="btn-view-toggle">
+            스마트폰 정주행 리더기 📱
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Action: Full sheet button -->
+      <div style="margin-bottom: 2rem;">
+        <button class="btn-secondary-dark" onclick="window.Lightbox.open('assets/pages/page-06.jpg', '102컷 전체 와이드 시트 원본 (PDF 6p)')" style="font-size: 0.85rem; padding: 0.6rem 1.4rem;">
+          <span>🔍 102컷 전체 와이드 시트 원본 확대보기</span>
+        </button>
+      </div>
+
+      <!-- VIEW 1: 10 Columns Grid (Balanced 10 Cards, 3D Flip Interaction) -->
+      <div id="works-grid-view">
+        <div id="works-strips-container" class="strips-grid-10">
+          <!-- Populated dynamically via main.js from data.js as 3D Flip Cards -->
+        </div>
+      </div>
+
+      <!-- VIEW 2: Smartphone Mockup Continuous High-Def Reader -->
+      <div id="works-reader-view">
+        <div class="smartphone-mockup">
+          <div class="smartphone-notch"></div>
+          
+          <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0 0.5rem 0.65rem; border-bottom: 1px solid rgba(56, 189, 248, 0.22); margin-bottom: 0.5rem;">
+            <span style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 800; color: var(--text-main);">순애클럽 1화 (102컷)</span>
+            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--sky-deep); font-weight: 700;">HD 정주행 스크롤 📱</span>
+          </div>
+
+          <div id="smartphone-reader-screen" class="smartphone-screen">
+            <!-- 10 High-Definition Continuous Strips (Seamless, Ultra Crisp) -->
+            <div id="smartphone-strips-list" class="smartphone-strips-continuous">
+              <!-- Dynamically populated via main.js with 10 HD strips -->
+            </div>
+
+            <div style="padding: 2.5rem 1rem; text-align: center; background: linear-gradient(180deg, #effaff 0%, #dff3ff 100%); border-top: 1px solid rgba(56, 189, 248, 0.28);">
+              <h4 style="font-family: var(--font-mono); color: var(--sky-deep); font-size: 1.3rem;">순애클럽 1화 - FIN</h4>
+              <p style="font-size: 0.85rem; color: var(--text-body); margin-top: 0.5rem;">
+                총 102컷의 작업이 완료되었습니다.<br />
+                신작 및 차기 회차는 현재 성실히 준비 중입니다!
+              </p>
+            </div>
+          </div>
+
+          <div class="smartphone-bottom-bar"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- SECTION 5: PLAYFUL GROUND LIVE SANDBOX -->
+    <!-- ======================================================================= -->
+    <section id="sandbox" class="sandbox-section">
+      <div class="section-header">
+        <span class="section-pretitle">PLAYFUL GROUND LAB ENGINE</span>
+        <h2 class="section-title">INTERACTIVE PLAYGROUND</h2>
+        <p class="section-desc">
+          오로라 사이버네틱 컬러로 새롭게 단장한<br class="br-desktop" />
+          6대 물리 인터랙션 엔진을 직접 체험해보세요.
+        </p>
+      </div>
+
+      <div class="sandbox-container">
+        <div class="sandbox-header">
+          <div class="sandbox-controls">
+            <button class="ctrl-btn active" data-mode="laser">1. Laser Crosshair</button>
+            <button class="ctrl-btn" data-mode="wave">2. Petal Wave</button>
+            <button class="ctrl-btn" data-mode="sequin">3. Flip Sequin</button>
+            <button class="ctrl-btn" data-mode="embroidery">4. Embroidery Back</button>
+            <button class="ctrl-btn" data-mode="hologram">5. Hologram Rescan</button>
+            <button class="ctrl-btn" data-mode="mimic">6. Mini Mimic</button>
+          </div>
+        </div>
+
+        <canvas id="live-sandbox-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- SECTION 6: CONTACT HERO (EMAIL FOCUS) -->
+    <!-- ======================================================================= -->
+    <section id="contact" style="padding-top: 40px;">
+      <div class="contact-hero-card">
+        <div class="contact-tag">
+          <span>✉️ WORK INQUIRY & CONTACT</span>
+        </div>
+        
+        <div>
+          <a href="mailto:hyunji0000@naver.com" class="contact-email-link" title="클릭하여 이메일 보내기">
+            hyunji0000@naver.com
+          </a>
+        </div>
+
+        <p class="contact-sub">
+          웹툰 정규 연재, 1인 작가 완작 프로젝트, 선화 및 후반 보정 파트 협업 제안은<br class="br-desktop" />
+          언제든 위 메일로 편하게 연락주세요!
+        </p>
+
+        <div class="contact-actions">
+          <a href="mailto:hyunji0000@naver.com" class="btn-primary-neon">
+            <span>메일 보내기 ↗</span>
+          </a>
+          <button id="btn-copy-email" class="btn-secondary-dark">
+            <span>이메일 주소 복사 📋</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 7. FOOTER -->
+  <!-- ========================================================================= -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-big-text">
+          KIM HYUNJI<br />
+          <span style="background: var(--grad-soda); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 0.7em;">
+            hyunji0000@naver.com
+          </span>
+        </div>
+        <p style="font-family: var(--font-mono); font-size: 0.95rem; color: var(--text-muted); margin-top: 0.75rem;">
+          정화예술대학교 2학년 · 웹툰애니메이션전공 (학번: 252105017)
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>NAVIGATION</h5>
+          <a href="#cover">오리지널 표지 🫧</a>
+          <a href="#hero">소개 인트로 ↑</a>
+          <a href="#about">작가 소개</a>
+          <a href="#story">스토리 소개</a>
+          <a href="#works">순애클럽 102컷</a>
+          <a href="#sandbox">인터랙티브 샌드박스</a>
+        </div>
+        <div class="footer-col">
+          <h5>ARCHIVE</h5>
+          <a href="#" onclick="window.Lightbox.open('assets/pages/page-01.jpg', 'PDF 표지 슬라이드'); return false;">PDF 1p 표지</a>
+          <a href="#" onclick="window.Lightbox.open('assets/pages/page-06.jpg', 'PDF 102컷 와이드 시트'); return false;">PDF 6p 102컷 전체</a>
+          <a href="#" onclick="window.Lightbox.open('assets/pages/page-07.jpg', 'PDF 엔딩 슬라이드'); return false;">PDF 7p 엔딩</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Kim Hyunji. All Rights Reserved.</span>
+      <span>Playful Ground Aurora Cyber-Romance Edition</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- 8. LIGHTBOX MODAL -->
+  <!-- ========================================================================= -->
+  <div id="lightbox-overlay" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="작품 이미지 확대보기">
+    <div class="lightbox-modal">
+      <div class="lightbox-header">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span id="lightbox-counter" class="keyword-tag" style="background: var(--grad-soda); color: #ffffff; border-color: transparent; font-weight: 800;">01 / 10</span>
+          <span id="lightbox-title" style="font-family: var(--font-mono); font-size: 1rem; font-weight: 800; color: var(--text-main);">순애클럽 No. 01</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <button id="lightbox-prev" class="lightbox-nav-btn" title="이전 이미지 (←)">←</button>
+          <button id="lightbox-next" class="lightbox-nav-btn" title="다음 이미지 (→)">→</button>
+          <button id="lightbox-close" class="lightbox-nav-btn" style="background: var(--coral); border-color: transparent; color: #fff;" title="닫기 (ESC)">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="확대된 웹툰 작업 이미지" class="lightbox-img" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 9. TOAST NOTIFICATION CONTAINER -->
+  <!-- ========================================================================= -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/cover-bubble.js"></script>
+  <script src="js/webgl-intro.js"></script>
+  <script src="js/interactive-lab.js"></script>
+  <script src="js/lightbox.js"></script>
+  <script src="js/reader.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
